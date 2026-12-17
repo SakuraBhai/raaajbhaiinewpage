@@ -2,167 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raaj Bhai</title>
-<link rel="icon" type="image/webp" href="dp.webp">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --gold: #ffb800; --orange: #ff7a00; --green: #22c55e; --blue: #3ea6ff;
-    --pink: #ff4d9d; --violet: #a855f7; --cyan: #22d3ee;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    min-height: 100vh;
-    color: #f2f4f8;
-    display: flex; justify-content: center; align-items: center;
-    padding: 24px 16px;
-    overflow-x: hidden;
-    /* colourful animated background (background only, no transform) */
-    background: linear-gradient(120deg, #120a1f, #0a1626, #1a0e10, #0a1a14, #120a1f);
-    background-size: 300% 300%;
-    animation: bgShift 16s ease-in-out infinite;
-  }
-  @keyframes bgShift {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-  }
-
-  /* card with animated rainbow border */
-  .card-outer {
-    width: 100%; max-width: 380px;
-    padding: 2px; border-radius: 30px;
-    background: linear-gradient(120deg, var(--gold), var(--pink), var(--violet), var(--cyan), var(--green), var(--gold));
-    background-size: 300% 300%;
-    animation: borderFlow 6s linear infinite;
-    box-shadow: 0 0 40px rgba(168,85,247,0.25);
-  }
-  @keyframes borderFlow {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  .card {
-    background: linear-gradient(160deg, #161b29 0%, #0b0f16 100%);
-    border-radius: 28px;
-    padding: 34px 26px 28px;
-    text-align: center;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
-  }
-
-  /* avatar with coloured ring */
-  .avatar-wrap { position: relative; width: 124px; height: 124px; margin: 0 auto; }
-  .avatar {
-    width: 116px; height: 116px; margin: 4px;
-    border-radius: 50%;
-    background: conic-gradient(var(--gold), var(--pink), var(--violet), var(--cyan), var(--gold));
-    padding: 4px;
-  }
-  .avatar-inner {
-    width: 100%; height: 100%; border-radius: 50%;
-    background: #0b0f16; overflow: hidden;
-    position: relative;
-  }
-  .avatar-inner img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%;
-    display: block;
-  }
-
-  .verified {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 18px;
-    font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-    color: var(--gold);
-    background: rgba(255,184,0,0.12);
-    border: 1px solid rgba(255,184,0,0.4);
-    padding: 6px 12px; border-radius: 999px;
-  }
-  .verified .tick { color: var(--green); }
-
-  /* rainbow shimmering title (background-position only) */
-  h1 {
-    margin-top: 14px; font-size: 30px; font-weight: 800; letter-spacing: -0.3px;
-    background: linear-gradient(90deg, var(--gold), var(--pink), var(--violet), var(--cyan), var(--gold));
-    background-size: 300% auto;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: textShine 5s linear infinite;
-  }
-  @keyframes textShine { to { background-position: 300% center; } }
-
-  .desc {
-    margin-top: 8px; font-size: 15px; color: #b3bccb; line-height: 1.5;
-  }
-
-  /* colourful stats */
-  .stats {
-    margin: 22px 0 24px;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-  }
-  .stat {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-top: 3px solid var(--c);
-    border-radius: 14px;
-    padding: 12px 6px;
-    box-shadow: 0 8px 20px -10px var(--c);
-  }
-  .stat:nth-child(1) { --c: var(--gold); }
-  .stat:nth-child(2) { --c: var(--pink); }
-  .stat:nth-child(3) { --c: var(--cyan); }
-  .stat b { display: block; font-size: 16px; color: var(--c); }
-  .stat span { font-size: 11px; color: #aab3c2; text-transform: uppercase; letter-spacing: 0.6px; }
-
-  /* JOIN NOW button: animated gradient + glowing shadow.
-     No transform, pseudo-element or animated position, so its box stays where it is. */
-  .join {
-    display: grid; grid-auto-flow: column; place-content: center; align-items: center; gap: 10px;
-    width: 100%;
-    padding: 18px;
-    border-radius: 16px;
-    background: linear-gradient(90deg, var(--gold), var(--orange), var(--pink), var(--gold));
-    background-size: 300% 100%;
-    animation: btnFlow 4s linear infinite, btnGlow 2.4s ease-in-out infinite;
-    color: #1a0f00; text-decoration: none;
-    font-size: 18px; font-weight: 900; letter-spacing: 1px;
-  }
-  .join svg { width: 22px; height: 22px; }
-  @keyframes btnFlow {
-    to { background-position: 300% 0; }
-  }
-  @keyframes btnGlow {
-    0%, 100% { box-shadow: 0 12px 30px rgba(255,150,0,0.4), 0 0 0 rgba(255,77,157,0); }
-    50%      { box-shadow: 0 12px 40px rgba(255,77,157,0.55), 0 0 24px rgba(255,184,0,0.5); }
-  }
-
-  .perks {
-    margin-top: 20px;
-    display: flex; flex-direction: column; gap: 10px; text-align: left;
-    font-size: 14px; color: #d3dae6;
-  }
-  .perks div::before {
-    content: "✓"; color: var(--green); font-weight: 800; margin-right: 10px;
-    display: inline-block;
-  }
-  .perks div:nth-child(2)::before { color: var(--cyan); }
-  .perks div:nth-child(3)::before { color: var(--pink); }
-
-  .foot { margin-top: 24px; font-size: 13px; color: #6f7a8c; }
-  .foot a { color: var(--gold); text-decoration: none; font-weight: 700; }
-  .foot[hidden] { display: none; }
-
-  .join-alt {
-    display: block; margin-top: 12px; text-align: center;
-    color: #d3dae6; text-decoration: none; font-size: 14px; font-weight: 700;
-    padding: 12px; border-radius: 14px;
-    border: 1px solid rgba(62,166,255,0.35); background: rgba(62,166,255,0.08);
-  }
-  .join-alt[hidden] { display: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; }
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Raaj Bhai | Join Telegram</title>
+<!-- Add your own tracking/pixel code here if you use one. -->
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -180,79 +22,110 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1704187508052600&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#ffd76a;--amber:#ff9f1c;--text:#fffaf0;--muted:#d6cbb0}
+html{background:#07060c}
+body{
+  min-height:100vh;min-height:100svh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,215,106,.22),transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 100%,rgba(230,40,90,.14),transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%,rgba(255,159,28,.1),transparent 70%),
+    #07060c;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+.page{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 18px;
+}
+.card{
+  width:100%;max-width:520px;text-align:center;
+  padding:clamp(28px,6vw,46px) clamp(18px,6vw,38px);
+  border-radius:clamp(24px,5vw,32px);
+  border:1px solid rgba(255,215,106,.25);
+  background:linear-gradient(165deg,rgba(38,24,20,.92),rgba(12,9,16,.95) 60%);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,215,106,.08),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.logo{
+  width:clamp(104px,28vw,132px);aspect-ratio:1;margin:0 auto clamp(20px,5vw,30px);
+  padding:3px;border-radius:50%;
+  background:linear-gradient(135deg,#fff1b8,#ffd76a 35%,#ff9f1c 70%,#e0245e);
+  box-shadow:0 0 50px rgba(255,190,80,.4);
+}
+.logo-inner{
+  position:relative;height:100%;border-radius:50%;border:6px solid #17120a;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 25%,#4a2a33,#0d0a12 75%);
+  font-size:38px;font-weight:900;letter-spacing:-1px;color:var(--gold);
+}
+.logo-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:10px 17px;border-radius:99px;
+  border:1px solid rgba(255,215,106,.35);background:rgba(255,215,106,.1);
+  color:#ffeaa6;font-size:11px;font-weight:800;letter-spacing:2px;white-space:nowrap;
+}
+h1{margin:clamp(18px,4vw,26px) 0 8px;font-size:clamp(24px,7.6vw,44px);line-height:1.05;font-weight:900;letter-spacing:-1.2px}
+.members{color:var(--gold);font-size:15px;font-weight:700}
+.desc{max-width:410px;margin:clamp(14px,3.5vw,20px) auto clamp(20px,5vw,28px);color:var(--muted);font-size:clamp(15px,4vw,16.5px);line-height:1.55}
+.desc p+p{margin-top:clamp(10px,3vw,18px)}
+.desc .lead{color:#fff1c9;font-weight:600}
+.join-btn{
+  display:grid;grid-template-columns:24px 1fr 24px;align-items:center;gap:8px;
+  min-height:66px;padding:14px 20px;border-radius:18px;
+  background:linear-gradient(100deg,#ff9f1c,#ffd76a 40%,#fff1b8 60%,#ff9f1c);
+  background-size:250% 100%;
+  animation:btnFlow 3.5s linear infinite;
+  box-shadow:0 14px 36px rgba(255,159,28,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  color:#1a0f05;text-decoration:none;white-space:nowrap;
+  font-size:clamp(14px,4.4vw,19px);font-weight:800;letter-spacing:.3px;
+  transition:transform .2s,filter .2s;
+}
+.join-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.join-btn:active{transform:scale(.98)}
+.join-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.join-btn svg{width:24px;height:24px;display:block}
+@keyframes btnFlow{to{background-position:250% 0}}
+.cta-hint{margin:0 0 12px;color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.3px}
+.note{margin-top:16px;color:#8f8470;font-size:12.5px;line-height:1.5}
+.powered{margin-top:20px;text-align:center;color:#8f8470;font-size:12px;letter-spacing:.6px}
+@media(prefers-reduced-motion:reduce){.join-btn{transition:none}}
+</style>
 </head>
 <body>
-  <div class="card-outer">
-  <main class="card">
-    <div class="avatar-wrap">
-      <div class="avatar"><div class="avatar-inner"><img src="dp.webp" alt="Profile picture"></div></div>
-    </div>
-    <div class="verified"><span class="tick">✔</span> Official Channel</div>
-    <h1>Raaj Bhai</h1>
-    <p class="desc">Himmat rakho, jeet tumhari hi hai.</p>
+<div class="page">
+<main class="card">
+  <div class="logo"><div class="logo-inner"><img src="dp.webp" alt="Raaj Bhai"></div></div>
 
-    <div class="stats">
-      <div class="stat"><b>24+</b><span>Daily Updates</span></div>
-      <div class="stat"><b>Instant</b><span>Alerts</span></div>
-      <div class="stat"><b>Private</b><span>Access</span></div>
-    </div>
+  <div class="badge">TELEGRAM COMMUNITY</div>
 
-    <a class="join" id="joinBtn" href="https://chat.whatsapp.com/J0l2szZMt30E1WZrwwKxRd?s=cl&p=a&iam=2" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-      <span>JOIN NOW</span>
-    </a>
-    <a class="join-alt" id="tgBtn" href="#" target="_blank" rel="noopener" hidden>Telegram par bhi join karo</a>
+  <h1>Raaj Bhai</h1>
+  <!-- Replace with your real member count, or delete this line -->
+  <p class="members">Join our community</p>
 
-    <div class="perks">
-      <div>Regular updates every day</div>
-      <div>Instant alerts the moment they go live</div>
-      <div>Private, members-only access</div>
-    </div>
-
-    <p class="foot" id="foot" hidden>Managed by <a id="handleLink" href="#" target="_blank" rel="noopener"></a></p>
-  </main>
+  <div class="desc">
+    <p class="lead">Himmat rakho, jeet tumhari hi hai.</p>
   </div>
 
+  <!-- Replace the href with your own Telegram invite link -->
+  <a class="join-btn" id="joinBtn" href="https://chat.whatsapp.com/J0l2szZMt30E1WZrwwKxRd?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.2 2.9 10.5c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.7c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.7-1.6ZM8.4 13.1l10.2-6.4c.5-.3.9-.1.6.2l-8.4 7.6-.3 3.4-2.1-4.8Z"/></svg>
+    <span>JOIN KARO</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+  </a>
+
+  <p class="note">Join only if you want updates from Raaj Bhai.</p>
+</main>
+<footer class="powered">Raaj Bhai</footer>
+</div>
 <script>
-  // ===== SET YOUR LINKS HERE =====
-  // Paste the WhatsApp group link and/or the Telegram link between the quotes.
-  // Leave a link empty ("") to hide that button.
-  const LINKS = {
-    whatsapp: "https://chat.whatsapp.com/J0l2szZMt30E1WZrwwKxRd?s=cl&p=a&iam=2",
-    telegram: "",
-    handle: ""   // e.g. "https://t.me/username" - shows under the card; empty = hidden
-  };
-
-  if (LINKS.handle) {
-    const foot = document.getElementById('foot');
-    const handleLink = document.getElementById('handleLink');
-    const name = LINKS.handle.replace(/\/+$/, '').split('/').pop();
-    handleLink.href = LINKS.handle;
-    handleLink.textContent = '@' + name;
-    foot.hidden = false;
-  }
-
-  const btn = document.getElementById('joinBtn');
-  const alt = document.getElementById('tgBtn');
-  // JOIN NOW goes to WhatsApp if set, otherwise Telegram
-  const mainLink = LINKS.whatsapp || LINKS.telegram;
-  if (mainLink) {
-    btn.href = mainLink;
-  }
-  // Telegram shows as a second button only when WhatsApp is the main one
-  if (LINKS.whatsapp && LINKS.telegram) {
-    alt.href = LINKS.telegram;
-    alt.hidden = false;
-  }
-
-  // Meta Pixel "Lead" event on every JOIN NOW click
-  btn.addEventListener('click', () => {
-    if (window.fbq) fbq('track', 'Lead', { content_name: 'WhatsApp Group' });
-  });
-
-  // Telegram button (only when shown) also fires a Lead event
-  alt.addEventListener('click', () => {
-    if (window.fbq) fbq('track', 'Lead', { content_name: 'Telegram Channel' });
+  // Meta Pixel "Lead" event on every JOIN ON TELEGRAM click
+  document.getElementById('joinBtn').addEventListener('click', function () {
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'Telegram Community' });
   });
 </script>
 </body>
