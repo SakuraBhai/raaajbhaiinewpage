@@ -31,11 +31,17 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color:var(--text);
   background:
-    radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,215,106,.22),transparent 70%),
-    radial-gradient(ellipse 60% 45% at 100% 100%,rgba(230,40,90,.14),transparent 70%),
-    radial-gradient(ellipse 50% 40% at 0% 100%,rgba(255,159,28,.1),transparent 70%),
+    radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,215,106,.26),transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 100%,rgba(230,40,90,.2),transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%,rgba(168,85,247,.16),transparent 70%),
     #07060c;
+  background-size:150% 150%,150% 150%,150% 150%,100% 100%;
+  animation:bgDrift 14s ease-in-out infinite alternate;
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+@keyframes bgDrift{
+  0%{background-position:0% 0%,100% 100%,0% 100%,0 0}
+  100%{background-position:100% 60%,0% 40%,60% 0%,0 0}
 }
 .page{
   min-height:100vh;min-height:100svh;
@@ -46,15 +52,15 @@ body{
   width:100%;max-width:520px;text-align:center;
   padding:clamp(28px,6vw,46px) clamp(18px,6vw,38px);
   border-radius:clamp(24px,5vw,32px);
-  border:1px solid rgba(255,215,106,.25);
+  border:1px solid rgba(255,215,106,.35);
   background:linear-gradient(165deg,rgba(38,24,20,.92),rgba(12,9,16,.95) 60%);
-  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,215,106,.08),inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(230,40,90,.14),0 0 60px rgba(255,215,106,.1),inset 0 1px 0 rgba(255,255,255,.08);
 }
 .logo{
   width:clamp(104px,28vw,132px);aspect-ratio:1;margin:0 auto clamp(20px,5vw,30px);
   padding:3px;border-radius:50%;
-  background:linear-gradient(135deg,#fff1b8,#ffd76a 35%,#ff9f1c 70%,#e0245e);
-  box-shadow:0 0 50px rgba(255,190,80,.4);
+  background:linear-gradient(135deg,#fff1b8,#ffd76a 25%,#ff9f1c 50%,#e0245e 75%,#a855f7);
+  box-shadow:0 0 50px rgba(255,190,80,.45),0 0 90px rgba(224,36,94,.25);
 }
 .logo-inner{
   position:relative;height:100%;border-radius:50%;border:6px solid #17120a;overflow:hidden;
@@ -66,10 +72,17 @@ body{
 .badge{
   display:inline-flex;align-items:center;gap:9px;
   padding:10px 17px;border-radius:99px;
-  border:1px solid rgba(255,215,106,.35);background:rgba(255,215,106,.1);
+  border:1px solid rgba(255,215,106,.45);
+  background:linear-gradient(90deg,rgba(255,215,106,.16),rgba(224,36,94,.16),rgba(168,85,247,.16),rgba(255,215,106,.16));
+  background-size:300% 100%;animation:badgeFlow 6s linear infinite;
   color:#ffeaa6;font-size:11px;font-weight:800;letter-spacing:2px;white-space:nowrap;
+  box-shadow:0 0 22px rgba(255,215,106,.15);
 }
-h1{margin:clamp(18px,4vw,26px) 0 8px;font-size:clamp(24px,7.6vw,44px);line-height:1.05;font-weight:900;letter-spacing:-1.2px}
+@keyframes badgeFlow{to{background-position:300% 0}}
+h1{margin:clamp(18px,4vw,26px) 0 8px;font-size:clamp(24px,7.6vw,44px);line-height:1.05;font-weight:900;letter-spacing:-1.2px;
+  background:linear-gradient(90deg,#fff1b8,#ffd76a,#ff9f1c,#ff4d9d,#a855f7,#ffd76a,#fff1b8);background-size:300% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 5s linear infinite}
+@keyframes titleShine{to{background-position:300% center}}
 .members{color:var(--gold);font-size:15px;font-weight:700}
 .desc{max-width:410px;margin:clamp(14px,3.5vw,20px) auto clamp(20px,5vw,28px);color:var(--muted);font-size:clamp(15px,4vw,16.5px);line-height:1.55}
 .desc p+p{margin-top:clamp(10px,3vw,18px)}
@@ -91,7 +104,14 @@ h1{margin:clamp(18px,4vw,26px) 0 8px;font-size:clamp(24px,7.6vw,44px);line-heigh
 .join-btn svg{width:24px;height:24px;display:block}
 @keyframes btnFlow{to{background-position:250% 0}}
 .cta-hint{margin:0 0 12px;color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.3px}
-.note{margin-top:16px;color:#8f8470;font-size:12.5px;line-height:1.5}
+.perks{margin-top:20px;display:flex;flex-direction:column;gap:10px;text-align:left;font-size:14px;color:#f1e7cf}
+.perks div{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-left:3px solid #22c55e}
+.perks div:nth-child(2){border-left-color:#22d3ee}
+.perks div:nth-child(3){border-left-color:#ff4d9d}
+.perks div::before{content:"✓";color:#22c55e;font-weight:800;margin-right:10px;display:inline-block}
+.perks div:nth-child(2)::before{color:#22d3ee}
+.perks div:nth-child(3)::before{color:#ff4d9d}
+.note{margin-top:18px;color:#a39880;font-size:13px;line-height:1.5}
 .powered{margin-top:20px;text-align:center;color:#8f8470;font-size:12px;letter-spacing:.6px}
 @media(prefers-reduced-motion:reduce){.join-btn{transition:none}}
 </style>
@@ -101,11 +121,9 @@ h1{margin:clamp(18px,4vw,26px) 0 8px;font-size:clamp(24px,7.6vw,44px);line-heigh
 <main class="card">
   <div class="logo"><div class="logo-inner"><img src="dp.webp" alt="Raaj Bhai"></div></div>
 
-  <div class="badge">TELEGRAM COMMUNITY</div>
+  <div class="badge">✔ Official Channel</div>
 
   <h1>Raaj Bhai</h1>
-  <!-- Replace with your real member count, or delete this line -->
-  <p class="members">Join our community</p>
 
   <div class="desc">
     <p class="lead">Himmat rakho, jeet tumhari hi hai.</p>
@@ -117,6 +135,12 @@ h1{margin:clamp(18px,4vw,26px) 0 8px;font-size:clamp(24px,7.6vw,44px);line-heigh
     <span>JOIN KARO</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
   </a>
+
+  <div class="perks">
+    <div>Regular updates every day</div>
+    <div>Instant alerts the moment they go live</div>
+    <div>Private, members-only access</div>
+  </div>
 
   <p class="note">Join only if you want updates from Raaj Bhai.</p>
 </main>
