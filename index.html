@@ -76,7 +76,6 @@
     background: linear-gradient(120deg, var(--gold), var(--green), var(--blue), var(--gold));
     background-size: 300% 300%;
     animation: cardIn 0.8s cubic-bezier(.2,.8,.2,1) both, borderFlow 6s linear infinite;
-    transform-style: preserve-3d;
     transition: transform 0.15s ease-out;
   }
   @keyframes borderFlow {
@@ -201,11 +200,12 @@
     transition: transform 0.15s ease;
   }
   .join::after {
-    content: ""; position: absolute; top: 0; left: -75%;
+    content: ""; position: absolute; top: 0; left: 0;
     width: 50%; height: 100%;
     background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
-    transform: skewX(-20deg);
+    transform: translateX(-150%) skewX(-20deg);
     animation: shine 2.8s 1.2s ease-in-out infinite;
+    pointer-events: none;
   }
   .join:hover { transform: translateY(-2px) scale(1.02); }
   .join:active { transform: translateY(1px) scale(0.97); }
@@ -217,8 +217,8 @@
     animation: dotBurst 0.6s ease-out forwards;
   }
   @keyframes shine {
-    0%, 60% { left: -75%; }
-    100%    { left: 125%; }
+    0%, 60% { transform: translateX(-150%) skewX(-20deg); }
+    100%    { transform: translateX(250%) skewX(-20deg); }
   }
   @keyframes btnPulse {
     0%, 100% { box-shadow: 0 12px 30px rgba(255,150,0,0.35); }
@@ -392,6 +392,9 @@ src="https://www.facebook.com/tr?id=1704187508052600&ev=PageView&noscript=1"
     // Meta Pixel "Lead" event on every join click (shows up in Events Manager / Event Setup Tool)
     if (window.fbq) fbq('track', 'Lead', { content_name: 'WhatsApp Group' });
 
+    // Only draw the ripple for real pointer clicks (detail > 0). Synthetic or keyboard
+    // clicks carry no coordinates, so their ripple would be placed off the button.
+    if (!e.detail) return;
     const r = btn.getBoundingClientRect();
     const dot = document.createElement('span');
     dot.className = 'ripple-dot';
@@ -400,3 +403,11 @@ src="https://www.facebook.com/tr?id=1704187508052600&ev=PageView&noscript=1"
     btn.appendChild(dot);
     setTimeout(() => dot.remove(), 700);
   });
+
+  // Telegram button (only when shown) also fires a Lead event
+  alt.addEventListener('click', () => {
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'Telegram Channel' });
+  });
+</script>
+</body>
+</html>
